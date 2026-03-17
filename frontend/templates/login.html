@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Auction+{% endblock %}
+{% block main_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+
+  {# ── Left: form panel ── #}
+  <div class="auth-card__form-panel">
+    <div class="auth-card__logo">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Auction+</span>
+    </div>
+
+    <h1 class="auth-card__heading">Welcome Back!</h1>
+    <p class="auth-card__sub">Please enter your login details below</p>
+
+    <form class="auth-form" method="POST" action="{{ url_for('login') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input
+          class="form-input"
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrapper">
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+          <button type="button" class="input-toggle-pw" aria-label="Toggle password visibility"
+                  onclick="togglePassword('password', this)">
+            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn--primary btn--full" type="submit">Log in</button>
+    </form>
+
+    <p class="auth-card__switch">
+      Don't have an account?
+      <a href="{{ url_for('signup') }}" class="auth-link">Sign Up</a>
+    </p>
+  </div>
+
+  {# ── Right: branding panel ── #}
+  <div class="auth-card__brand-panel">
+    <div class="auth-card__brand-content">
+      <div class="brand-decorations">
+        <span class="brand-square brand-square--1"></span>
+        <span class="brand-square brand-square--2"></span>
+        <span class="brand-square brand-square--3"></span>
+        <span class="brand-square brand-square--4"></span>
+      </div>
+      <h2 class="brand-heading">Cricket Player<br/>Auction Portal</h2>
+      <p class="brand-sub">
+        Centralise, track, and manage cricket player auctions across your entire
+        infrastructure — all in one place.
+      </p>
+      <div class="brand-preview">
+        <div class="preview-card">
+          <div class="preview-row preview-row--header">
+            <span class="preview-dot preview-dot--blue"></span>
+            <span class="preview-dot preview-dot--teal"></span>
+            <span class="preview-dot preview-dot--light"></span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-stat__label">Critical</span>
+            <span class="preview-stat__bar">
+              <span class="preview-stat__fill preview-stat__fill--red" style="width:30%"></span>
+            </span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-stat__label">High</span>
+            <span class="preview-stat__bar">
+              <span class="preview-stat__fill preview-stat__fill--orange" style="width:55%"></span>
+            </span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-stat__label">Medium</span>
+            <span class="preview-stat__bar">
+              <span class="preview-stat__fill preview-stat__fill--yellow" style="width:70%"></span>
+            </span>
+          </div>
+          <div class="preview-stat">
+            <span class="preview-stat__label">Low</span>
+            <span class="preview-stat__bar">
+              <span class="preview-stat__fill preview-stat__fill--green" style="width:85%"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

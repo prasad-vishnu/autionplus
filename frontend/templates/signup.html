@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Create Account — Auction+{% endblock %}
+{% block main_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+
+  {# ── Left: form panel ── #}
+  <div class="auth-card__form-panel">
+    <div class="auth-card__logo">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Auction+</span>
+    </div>
+
+    <h1 class="auth-card__heading">Create an account</h1>
+    <p class="auth-card__sub">Fill in the details below to get started</p>
+
+    <form class="auth-form" method="POST" action="{{ url_for('signup') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="username">Name</label>
+        <input
+          class="form-input"
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter your name"
+          required
+          minlength="3"
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input
+          class="form-input"
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="designation">Designation (Optional)</label>
+        <input
+          class="form-input"
+          type="text"
+          id="designation"
+          name="designation"
+          placeholder="e.g. Security Engineer"
+          autocomplete="organization-title"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phone_number">Phone Number (Optional)</label>
+        <input
+          class="form-input"
+          type="tel"
+          id="phone_number"
+          name="phone_number"
+          placeholder="e.g. +1 555 010 1234"
+          autocomplete="tel"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="location">Location (Optional)</label>
+        <input
+          class="form-input"
+          type="text"
+          id="location"
+          name="location"
+          placeholder="e.g. New York"
+          autocomplete="address-level2"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrapper">
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password (min 8 chars)"
+            required
+            minlength="8"
+            autocomplete="new-password"
+          />
+          <button type="button" class="input-toggle-pw" aria-label="Toggle password visibility"
+                  onclick="togglePassword('password', this)">
+            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="form-check">
+        <input type="checkbox" name="terms" required />
+        <span>I agree to all the <a href="#" class="auth-link">Terms &amp; Conditions</a></span>
+      </label>
+
+      <button class="btn btn--primary btn--full" type="submit">Sign up</button>
+    </form>
+
+    <p class="auth-card__switch">
+      Already have an account?
+      <a href="{{ url_for('login') }}" class="auth-link">Log in</a>
+    </p>
+  </div>
+
+  {# ── Right: branding panel ── #}
+  <div class="auth-card__brand-panel">
+    <div class="auth-card__brand-content">
+      <div class="brand-decorations">
+        <span class="brand-square brand-square--1"></span>
+        <span class="brand-square brand-square--2"></span>
+        <span class="brand-square brand-square--3"></span>
+        <span class="brand-square brand-square--4"></span>
+      </div>
+      <h2 class="brand-heading">Very simple way<br/>to stay secure</h2>
+      <p class="brand-sub">
+        Join Auction+ to efficiently track, prioritise, and remediate
+        cricket player auctions with ease.
+      </p>
+      <div class="brand-preview">
+        <div class="preview-card">
+          <div class="preview-row preview-row--chart">
+            <div class="mini-chart">
+              <div class="mini-bar" style="height:40%"></div>
+              <div class="mini-bar" style="height:65%"></div>
+              <div class="mini-bar" style="height:50%"></div>
+              <div class="mini-bar mini-bar--active" style="height:85%"></div>
+              <div class="mini-bar" style="height:55%"></div>
+              <div class="mini-bar" style="height:70%"></div>
+            </div>
+            <div class="mini-donut">
+              <svg viewBox="0 0 40 40">
+                <circle cx="20" cy="20" r="15" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="8"/>
+                <circle cx="20" cy="20" r="15" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="8"
+                        stroke-dasharray="60 94" stroke-linecap="round"
+                        transform="rotate(-90 20 20)"/>
+              </svg>
+              <span class="mini-donut__label">62%</span>
+            </div>
+          </div>
+          <p class="preview-caption">Remediation Progress</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

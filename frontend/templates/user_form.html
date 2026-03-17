@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'edit' %}Edit User{% else %}Add User{% endif %} — Auction+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{% if mode == 'edit' %}Edit User{% else %}Add User{% endif %}</h1>
+    <p class="page-sub">All fields are mandatory except phone number and profile photo.</p>
+  </div>
+  <div class="page-header__actions">
+    <a href="{{ url_for('settings') }}" class="btn btn--outline">Back to Settings</a>
+  </div>
+</div>
+
+<div class="settings-card settings-card--full-row">
+  <form method="POST" class="auth-form" enctype="multipart/form-data" novalidate autocomplete="{% if mode == 'create' %}off{% else %}on{% endif %}">
+    <div class="form-group">
+      <label class="form-label" for="username">Full Name</label>
+      <input
+        class="form-input"
+        type="text"
+        id="username"
+        name="username"
+        value="{{ user.username or '' }}"
+        required
+        minlength="3"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="email">Email</label>
+      <input
+        class="form-input"
+        type="email"
+        id="email"
+        name="email"
+        value="{% if mode == 'edit' %}{{ user.email or '' }}{% else %}{% endif %}"
+        required
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Password</label>
+      <div class="input-wrapper">
+        <input
+          class="form-input"
+          type="password"
+          id="password"
+          name="password"
+          value=""
+          {% if mode == 'create' %}required minlength="8" placeholder="Minimum 8 characters"{% else %}placeholder="Leave blank to keep existing password"{% endif %}
+          autocomplete="new-password"
+        />
+        <button type="button" class="input-toggle-pw" aria-label="Toggle password visibility"
+                onclick="togglePassword('password', this)">
+          <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="role">Role</label>
+      <select class="form-input" id="role" name="role" required>
+        <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+        <option value="engineer" {% if user.role != 'admin' %}selected{% endif %}>Engineer</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="designation">Designation</label>
+      <input
+        class="form-input"
+        type="text"
+        id="designation"
+        name="designation"
+        value="{{ user.designation or '' }}"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="phone_number">Phone Number (Optional)</label>
+      <input
+        class="form-input"
+        type="tel"
+        id="phone_number"
+        name="phone_number"
+        value="{{ user.phone_number or '' }}"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="location">Location</label>
+      <input
+        class="form-input"
+        type="text"
+        id="location"
+        name="location"
+        value="{{ user.location or '' }}"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="profile_photo">Profile Photo (Optional)</label>
+      {% if user.profile_photo %}
+      <img src="{{ user.profile_photo }}" alt="Current profile photo" class="user-photo-thumb user-photo-thumb--preview" />
+      {% endif %}
+      <input
+        class="form-input"
+        type="file"
+        id="profile_photo"
+        name="profile_photo"
+        accept="image/*"
+      />
+      <p class="setting-row__desc">Optional. Upload a new image to set or replace the profile photo.</p>
+    </div>
+
+    <button class="btn btn--primary" type="submit">
+      {% if mode == 'edit' %}Update User{% else %}Create User{% endif %}
+    </button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if mode == 'create' %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    if (emailInput) emailInput.value = '';
+    if (passwordInput) passwordInput.value = '';
+  });
+</script>
+{% endif %}
+{% endblock %}

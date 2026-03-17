@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Settings — Auction+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Settings</h1>
+    <p class="page-sub">Platform-wide configuration — Admin only</p>
+  </div>
+</div>
+
+<div class="settings-grid">
+
+  {# ── Roles and authentication (first row) ── #}
+  <div class="settings-card">
+    <div class="settings-card__header">
+      <div class="settings-card__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+          <path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="settings-card__title">Roles</h2>
+        <p class="settings-card__desc">Role-based access control overview</p>
+      </div>
+    </div>
+
+    <div class="roles-table">
+      <div class="roles-table__row roles-table__row--header">
+        <span>Role</span><span>Access Level</span><span>Settings</span>
+      </div>
+      <div class="roles-table__row">
+        <span><span class="badge badge--admin">Admin</span></span>
+        <span>Full platform access</span>
+        <span class="text--green">&#x2714; Yes</span>
+      </div>
+      <div class="roles-table__row">
+        <span><span class="badge badge--engineer">Engineer</span></span>
+        <span>Dashboard, Players, Reports</span>
+        <span class="text--red">&#x2718; No</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <div class="settings-card__header">
+      <div class="settings-card__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="settings-card__title">Authentication</h2>
+        <p class="settings-card__desc">Control user registration and access</p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('settings') }}" class="settings-form">
+      <div class="setting-row">
+        <div class="setting-row__info">
+          <p class="setting-row__title">Allow Sign-up</p>
+          <p class="setting-row__desc">
+            When enabled, new users can self-register. When disabled, only
+            admins can create accounts and the /signup route returns an error.
+          </p>
+        </div>
+        <label class="toggle" title="Toggle sign-up access">
+          <input
+            type="checkbox"
+            name="allow_signup"
+            id="allow_signup"
+            {% if settings.get('allow_signup') %}checked{% endif %}
+            onchange="this.form.submit()"
+          />
+          <span class="toggle__slider"></span>
+        </label>
+      </div>
+    </form>
+
+    <div class="setting-status">
+      Current status:
+      {% if settings.get('allow_signup') %}
+        <span class="badge badge--success">Sign-up Enabled</span>
+      {% else %}
+        <span class="badge badge--danger">Sign-up Disabled</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {# ── Users table (second row, full width) ── #}
+  <div class="settings-card settings-card--full-row">
+    <div class="settings-card__header settings-card__header--actions">
+      <div class="settings-card__heading">
+        <div class="settings-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <line x1="20" y1="8" x2="20" y2="14"/>
+            <line x1="23" y1="11" x2="17" y2="11"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="settings-card__title">Users</h2>
+          <p class="settings-card__desc">All registered user accounts</p>
+        </div>
+      </div>
+      <a href="{{ url_for('add_user') }}" class="btn btn--primary btn--sm" aria-label="Add new user">
+        +
+      </a>
+    </div>
+
+    {% if users and users|length > 0 %}
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Designation</th>
+              <th>Phone Number</th>
+              <th>Location</th>
+              <th>Profile Photo</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+              <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.designation or '-' }}</td>
+                <td>{{ user.phone_number or '-' }}</td>
+                <td>{{ user.location or '-' }}</td>
+                <td>
+                  {% if user.profile_photo %}
+                    <img src="{{ user.profile_photo }}" alt="{{ user.username }}" class="user-photo-thumb" />
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+                <td>
+                  {% if user.role == 'admin' %}
+                    <span class="badge badge--admin">Admin</span>
+                  {% else %}
+                    <span class="badge badge--engineer">Engineer</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn--outline btn--sm">Edit</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="setting-row__desc">No users found.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

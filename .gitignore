@@ -1,0 +1,99 @@
+# =============================================================
+# VulnMgmt — .gitignore
+# =============================================================
+
+# -------------------------------------------------------------
+# SENSITIVE — never commit these
+# -------------------------------------------------------------
+
+# Environment files (contain SECRET_KEY, FLASK_SECRET_KEY, DB credentials)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Database files (contain hashed passwords and application data)
+data/
+*.duckdb
+*.duckdb.wal
+
+# -------------------------------------------------------------
+# Python virtual environments
+# -------------------------------------------------------------
+venv/
+.venv/
+env/
+.env/
+backend/venv/
+frontend/venv/
+
+# -------------------------------------------------------------
+# Python bytecode & caches
+# -------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Distribution / packaging
+*.egg
+*.egg-info/
+dist/
+build/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+.eggs/
+MANIFEST
+
+# Test & coverage artefacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# MyPy / type-checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# -------------------------------------------------------------
+# OS generated files
+# -------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -------------------------------------------------------------
+# Editor & IDE
+# -------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# -------------------------------------------------------------
+# Logs & temporary files
+# -------------------------------------------------------------
+*.log
+*.tmp
+*.bak
+*.orig
+logs/
+docs/
